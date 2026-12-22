@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{T2I nDCG@10 vs.\ captioning cost (Gemini Embedding 2).}
+\label{tab:ndcg_vs_cost}
+\begin{tabular}{lrr}
+\toprule
+Captioner & Cost (\$) & nDCG@10 \\
+\midrule
+gemini-2.5-flash-lite & 0.236 & 0.562 \\
+gpt-6-luna & 0.291 & 0.589 \\
+gpt-4.1-mini & 1.336 & 0.601 \\
+gemini-2.5-flash & 9.845 & 0.586 \\
+gemini-4-argon & 13.635 & \textbf{0.617} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,51 @@
+run_metadata:
+  run_id: 0b25154015f7c258
+  timestamp: '2026-05-18T13:10:58.519391+00:00'
+  dataset_name: scifact
+  search_type: hybrid
+config:
+  retriever:
+    batch_size: 256
+  embedder:
+    backend: local
+    dense: all-MiniLM-L6-v2
+    sparse: Qdrant/bm25
+    dense_vector_size: 384
+    batch_size: 256
+  corpus_media_type: text
+  queries_media_type: text
+  reranker:
+    model_name: null
+    pre_rerank_top_k: null
+runtime:
+  dense_model_used: all-MiniLM-L6-v2
+  sparse_model_used: Qdrant/bm25
+  reranker_model_used: null
+  pre_rerank_top_k: null
+  corpus_media_type: text
+  queries_media_type: text
+metrics:
+  nDCG:
+    '1': 0.53667
+    '3': 0.62474
+    '5': 0.64548
+    '10': 0.67236
+    '100': 0.70004
+  MAP:
+    '1': 0.51944
+    '3': 0.59565
+    '5': 0.60961
+    '10': 0.62314
+    '100': 0.62944
+  Recall:
+    '1': 0.51944
+    '3': 0.68667
+    '5': 0.73372
+    '10': 0.80889
+    '100': 0.935
+  Precision:
+    '1': 0.53667
+    '3': 0.24222
+    '5': 0.16
+    '10': 0.091
+    '100': 0.0106

@@ -1,0 +1,13 @@
+retriever:
+  batch_size: 256 # size of the batch ingested at once into qdrant
+
+embedder:
+  backend: local
+  dense: BAAI/bge-base-en-v1.5
+  sparse: Qdrant/bm25
+  dense_vector_size: 768
+  batch_size: 256
+
+reranker:
+  model_name : null
+  pre_rerank_top_k : null

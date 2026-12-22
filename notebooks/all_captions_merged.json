@@ -1,0 +1,116 @@
+{
+  "000000079408.jpg": {
+    "gpt_4.1_mini_captions": "A red stop sign with a branch partially covering the letter \"O.\"",
+    "gemini-2.5-flash_captions": "A vibrant red STOP sign, partially obscured by a gnarled branch, pops against a monochrome background.",
+    "qwen2.5_7B_captions": "Stop Sign Amidst Nature",
+    "human_captions": "A red stop sign sitting next to a forest."
+  },
+  "000000082846.jpg": {
+    "gpt_4.1_mini_captions": "Vintage red trolley bus parked in a suburban area with autumn trees and brick buildings in the background.",
+    "gemini-2.5-flash_captions": "A red trolley bus, adorned with advertisements, is parked in front of brick buildings and autumn trees.",
+    "qwen2.5_7B_captions": "A vintage-style red trolley bus with advertisements drives through a suburban neighborhood.",
+    "human_captions": "A red trolley car driving down a parking lot."
+  },
+  "000000000776.jpg": {
+    "gpt_4.1_mini_captions": "Three cuddly teddy bears nestled together on a cozy surface.",
+    "gemini-2.5-flash_captions": "Teddy bears cuddling.",
+    "qwen2.5_7B_captions": "Three cozy teddy bears cuddling together.",
+    "human_captions": "Three teddy bears, each a different color, snuggling together."
+  },
+  "000000000285.jpg": {
+    "gpt_4.1_mini_captions": "Close-up of a brown bear with lush fur sitting on grass.",
+    "gemini-2.5-flash_captions": "A close-up shot of a brown bear with its mouth slightly open, against a green grassy background.",
+    "qwen2.5_7B_captions": "Close-up of a majestic brown bear resting on grass.",
+    "human_captions": "A big burly grizzly bear is show with grass in the background."
+  },
+  "000000020247.jpg": {
+    "gpt_4.1_mini_captions": "Two grizzly bears walking on a dirt path.",
+    "gemini-2.5-flash_captions": "Two bears on a dirt road.",
+    "qwen2.5_7B_captions": "Two bears walking along a gravel path in a natural setting.",
+    "human_captions": "Bears lope over the ground in a dry landscape."
+  },
+  "000000070254.jpg": {
+    "gpt_4.1_mini_captions": "Passengers wait on a sunny train platform as a green and yellow train arrives.",
+    "gemini-2.5-flash_captions": "A green and yellow train is stopped at a station platform where several people are waiting, some with luggage, on a sunny day.",
+    "qwen2.5_7B_captions": "A green and yellow train arrives at a station platform where passengers wait.",
+    "human_captions": "A green and yellow train traveling past a platform."
+  },
+  "000000028449.jpg": {
+    "gpt_4.1_mini_captions": "A group of elephants walking along a dirt path in a lush green forest.",
+    "gemini-2.5-flash_captions": "A large elephant with tusks stands in the foreground, with its blurred herd behind it on a dirt path surrounded by green trees.",
+    "qwen2.5_7B_captions": "Elephants in their natural habitat, surrounded by lush greenery.",
+    "human_captions": "A group of elephants are standing in the trees."
+  },
+  "000000066135.jpg": {
+    "gpt_4.1_mini_captions": "Yellow British Rail Class 86 electric locomotive at a train station platform.",
+    "gemini-2.5-flash_captions": "A bright yellow Network Rail Class 86 electric locomotive, numbered 86902, is parked at a dimly lit train station at night, with an arched roof overhead.",
+    "qwen2.5_7B_captions": "Yellow British Rail Class 86 locomotive at a station platform.",
+    "human_captions": "An old yellow train is waiting at the station."
+  },
+  "000000023126.jpg": {
+    "gpt_4.1_mini_captions": "A man stands balancing on a moving horse, holding the reins.",
+    "gemini-2.5-flash_captions": "Dynamic black and white shot of a man standing on a moving horse.",
+    "qwen2.5_7B_captions": "Rider in Motion: A Black and White Study of Speed and Grace.",
+    "human_captions": "A man is standing on top of two horses and holding the reigns."
+  },
+  "000000022192.jpg": {
+    "gpt_4.1_mini_captions": "Dog sitting amidst a cluttered bed with clothes and various items.",
+    "gemini-2.5-flash_captions": "A brindle pitbull sits on a cluttered bed among clothes and items.",
+    "qwen2.5_7B_captions": "A curious dog sits amidst a pile of clothes and bags.",
+    "human_captions": "A dog is sitting on an unmade bed with pillows."
+  },
+  "000000052507.jpg": {
+    "gpt_4.1_mini_captions": "Surfer walking into the ocean with a yellow surfboard.",
+    "gemini-2.5-flash_captions": "A surfer carrying a yellow board wades into the ocean.",
+    "qwen2.5_7B_captions": "Surfer walking into the ocean with his yellow surfboard.",
+    "human_captions": "A person that is going out in the water."
+  },
+  "000000038825.jpg": {
+    "gpt_4.1_mini_captions": "Two zebras grazing on green grass.",
+    "gemini-2.5-flash_captions": "Two zebras graze on green grass.",
+    "qwen2.5_7B_captions": "Zebras grazing peacefully in a grassy field.",
+    "human_captions": "Two Zebras grazing together in a grassy area."
+  },
+  "000000084170.jpg": {
+    "gpt_4.1_mini_captions": "A bus and cars drive through heavy rain on a wet road surrounded by trees.",
+    "gemini-2.5-flash_captions": "A bus drives through heavy rain, splashing water on the wet road.",
+    "qwen2.5_7B_captions": "Rainy day commute: buses and cars navigating wet streets.",
+    "human_captions": "a red and white bus and some cars in the rain"
+  },
+  "000000041488.jpg": {
+    "gpt_4.1_mini_captions": "Highway sign for Interstate 278 East toward Queens and Bronx with a \"No Trucks\" restriction.",
+    "gemini-2.5-flash_captions": "Highway sign for I-278 East to Queens and Bronx, with a \"No Trucks\" sign above.",
+    "qwen2.5_7B_captions": "Interstate 278 East: Queens and Bronx, No Trucks Allowed",
+    "human_captions": "The road sign says \"East 278 Queens Bronx\""
+  },
+  "000000011615.jpg": {
+    "gpt_4.1_mini_captions": "Directional road signs in Germany indicating routes to Severinsbrücke, Koelnmesse, and parking at Im Sionstal.",
+    "gemini-2.5-flash_captions": "A stack of German road signs directing to an airport, motorway, Severin Bridge, Koelnmesse, and 'Im Sionstal' parking, accompanied by 'no trucks' and 'no stopping' regulations.",
+    "qwen2.5_7B_captions": "Directional signs in German, indicating routes to Severinsbrücke, Koelnmesse, and parking in Sionstal.",
+    "human_captions": "a stack of traffic signs on a pole next to a street."
+  },
+  "000000082821.jpg": {
+    "gpt_4.1_mini_captions": "Colorful pedal boats docked by a lakeside park with a small green boathouse.",
+    "gemini-2.5-flash_captions": "Colorful paddle boats and rowboats are moored along a pier at a waterside park, with a rental building and bicycles visible on the bank amid lush trees.",
+    "qwen2.5_7B_captions": "Pedal boats lined up at a serene lakeside park.",
+    "human_captions": "Paddle boats parked at the edge of a river or lake "
+  },
+  "000000022589.jpg": {
+    "gpt_4.1_mini_captions": "Sheep resting behind a wire fence in a green, wooded area.",
+    "gemini-2.5-flash_captions": "Curious sheep behind a fence.",
+    "qwen2.5_7B_captions": "A sheep with thick wool stands behind a wire fence in a lush green setting.",
+    "human_captions": "A couple of sheep standing next to each other on a field."
+  },
+  "000000049269.jpg": {
+    "gpt_4.1_mini_captions": "A golden retriever and a brown horse standing together in a grassy field.",
+    "gemini-2.5-flash_captions": "A happy golden retriever dog and a horse stand together in a green field.",
+    "qwen2.5_7B_captions": "Harmony in Nature: A Horse and a Dog Share a Peaceful Moment in the Grass.",
+    "human_captions": "A horse in a pasture of tall grass observing an energetic dog."
+  },
+  "000000062692.jpg": {
+    "gpt_4.1_mini_captions": "A female tennis player prepares to hit a backhand shot on an outdoor court.",
+    "gemini-2.5-flash_captions": "A female tennis player on an outdoor court.",
+    "qwen2.5_7B_captions": "A tennis player in action on the court.",
+    "human_captions": "A woman standing on top of a tennis court."
+  }
+}

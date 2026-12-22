@@ -1,0 +1,400 @@
+{
+  "0": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "farm"
+  ],
+  "1": [
+    "fish",
+    "aquatic",
+    "vertebrate",
+    "pet",
+    "wild",
+    "carnivore"
+  ],
+  "2": [
+    "insect",
+    "invertebrate",
+    "wild"
+  ],
+  "3": [
+    "mammal",
+    "flying",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "4": [
+    "insect",
+    "flying",
+    "herbivore",
+    "invertebrate",
+    "wild"
+  ],
+  "5": [
+    "insect",
+    "invertebrate",
+    "wild"
+  ],
+  "6": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "7": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "pet"
+  ],
+  "8": [
+    "insect",
+    "flying",
+    "herbivore",
+    "invertebrate",
+    "wild"
+  ],
+  "9": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "farm",
+    "wild"
+  ],
+  "10": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "farm"
+  ],
+  "11": [
+    "crustacean",
+    "aquatic",
+    "carnivore",
+    "invertebrate",
+    "wild"
+  ],
+  "12": [
+    "insect",
+    "flying",
+    "omnivore",
+    "invertebrate",
+    "wild"
+  ],
+  "13": [
+    "reptile",
+    "carnivore",
+    "vertebrate",
+    "wild",
+    "aquatic"
+  ],
+  "14": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "15": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "pet"
+  ],
+  "16": [
+    "mammal",
+    "cetacean",
+    "aquatic",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "17": [
+    "bird",
+    "aquatic",
+    "flying",
+    "omnivore",
+    "vertebrate",
+    "farm",
+    "wild"
+  ],
+  "18": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "19": [
+    "amphibian",
+    "carnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "20": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "21": [
+    "fish",
+    "aquatic",
+    "vertebrate",
+    "pet"
+  ],
+  "22": [
+    "mammal",
+    "omnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "23": [
+    "mammal",
+    "omnivore",
+    "vertebrate",
+    "pet"
+  ],
+  "24": [
+    "mammal",
+    "omnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "25": [
+    "mammal",
+    "aquatic",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "26": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "farm",
+    "wild",
+    "pet"
+  ],
+  "27": [
+    "aquatic",
+    "invertebrate",
+    "wild",
+    "carnivore"
+  ],
+  "28": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "29": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "pet"
+  ],
+  "30": [
+    "insect",
+    "flying",
+    "herbivore",
+    "invertebrate",
+    "wild"
+  ],
+  "31": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "32": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "33": [
+    "reptile",
+    "carnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "34": [
+    "crustacean",
+    "aquatic",
+    "carnivore",
+    "invertebrate",
+    "wild"
+  ],
+  "35": [
+    "mammal",
+    "aquatic",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "36": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "37": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "38": [
+    "bird",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "39": [
+    "bird",
+    "flying",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "40": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "41": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "42": [
+    "bird",
+    "flying",
+    "herbivore",
+    "omnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "43": [
+    "mammal",
+    "omnivore",
+    "vertebrate",
+    "farm"
+  ],
+  "44": [
+    "bird",
+    "flying",
+    "herbivore",
+    "omnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "45": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "46": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "wild"
+  ],
+  "47": [
+    "bird",
+    "flying",
+    "omnivore",
+    "vertebrate",
+    "farm"
+  ],
+  "48": [
+    "fish",
+    "aquatic",
+    "carnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "49": [
+    "fish",
+    "aquatic",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "50": [
+    "crustacean",
+    "aquatic",
+    "carnivore",
+    "invertebrate",
+    "wild"
+  ],
+  "51": [
+    "invertebrate",
+    "herbivore",
+    "wild"
+  ],
+  "52": [
+    "mammal",
+    "omnivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "53": [
+    "aquatic",
+    "carnivore",
+    "invertebrate",
+    "wild"
+  ],
+  "54": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "55": [
+    "reptile",
+    "aquatic",
+    "herbivore",
+    "vertebrate",
+    "wild",
+    "pet"
+  ],
+  "56": [
+    "mammal",
+    "herbivore",
+    "vertebrate",
+    "farm",
+    "wild"
+  ],
+  "57": [
+    "mammal",
+    "aquatic",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "58": [
+    "mammal",
+    "cetacean",
+    "aquatic",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ],
+  "59": [
+    "mammal",
+    "carnivore",
+    "vertebrate",
+    "wild"
+  ]
+}

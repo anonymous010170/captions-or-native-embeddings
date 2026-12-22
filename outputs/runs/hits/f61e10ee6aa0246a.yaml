@@ -1,0 +1,51 @@
+run_metadata:
+  run_id: f61e10ee6aa0246a
+  timestamp: '2026-05-28T08:39:13.448163+00:00'
+  dataset_name: coco
+  search_type: dense
+config:
+  retriever:
+    batch_size: 100
+  embedder:
+    backend: openclip
+    dense: ViT-L-14/laion2b_s32b_b82k
+    sparse: null
+    dense_vector_size: 768
+    batch_size: 100
+  corpus_media_type: image
+  queries_media_type: text
+  reranker:
+    model_name: null
+    pre_rerank_top_k: null
+runtime:
+  dense_model_used: ViT-L-14/laion2b_s32b_b82k
+  sparse_model_used: null
+  reranker_model_used: null
+  pre_rerank_top_k: null
+  corpus_media_type: image
+  queries_media_type: text
+metrics:
+  nDCG:
+    '1': 0.45686
+    '3': 0.55968
+    '5': 0.58949
+    '10': 0.61775
+    '100': 0.65865
+  MAP:
+    '1': 0.45686
+    '3': 0.53456
+    '5': 0.55112
+    '10': 0.56282
+    '100': 0.57129
+  Recall:
+    '1': 0.45686
+    '3': 0.63229
+    '5': 0.70461
+    '10': 0.7918
+    '100': 0.98201
+  Precision:
+    '1': 0.45686
+    '3': 0.21076
+    '5': 0.14092
+    '10': 0.07918
+    '100': 0.00982

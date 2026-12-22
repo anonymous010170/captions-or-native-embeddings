@@ -1,0 +1,15 @@
+retriever:
+  batch_size: 256 # size of the batch ingested at once into qdrant
+
+embedder:
+  backend: local
+  dense: all-MiniLM-L6-v2
+  sparse: Qdrant/bm25
+  dense_vector_size: 384
+  batch_size : 256  # size of batch in input to the embedder TODO: might be useful to avoid rate limits when using api embedders)???
+
+
+reranker:
+  #model_name : cross-encoder/ms-marco-MiniLM-L-6-v2 #null
+  model_name : mixedbread-ai/mxbai-rerank-large-v2
+  pre_rerank_top_k : 200

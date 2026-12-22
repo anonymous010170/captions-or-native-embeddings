@@ -1,0 +1,16 @@
+retriever:
+  batch_size: 100 # size of the batch ingested at once into qdrant
+
+embedder:
+  backend: openclip
+  dense: ViT-L-14/laion2b_s32b_b82k
+  sparse: null
+  dense_vector_size: 768
+  batch_size: 100
+
+corpus_media_type : text
+queries_media_type : text
+
+reranker:
+  model_name : null
+  pre_rerank_top_k : null

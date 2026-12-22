@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Recovery of each tag in the human and Jina hierarchies. $F_1$ is that of the best-matching subtree; MRCA purity is the fraction of leaves under the tag's most recent common ancestor that carry the tag. $\Delta$ = human $-$ Jina. Higher value per pair in bold.}
+\label{tab:tag_recovery}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Best-subtree $F_1$} & \multicolumn{3}{c}{MRCA purity} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Tag & $n$ & Human & Jina & $\Delta$ & Human & Jina & $\Delta$ \\
+\midrule
+insect & 6 & \textbf{0.923} & 0.600 & $+0.323$ & \textbf{0.857} & 0.400 & $+0.457$ \\
+omnivore & 10 & \textbf{0.588} & 0.435 & $+0.153$ & 0.167 & \textbf{0.172} & $-0.006$ \\
+invertebrate & 12 & \textbf{0.649} & 0.558 & $+0.091$ & \textbf{0.480} & 0.387 & $+0.093$ \\
+carnivore & 25 & \textbf{0.651} & 0.588 & $+0.063$ & 0.417 & 0.417 & $+0.000$ \\
+pet & 14 & \textbf{0.500} & 0.444 & $+0.056$ & 0.233 & 0.233 & $+0.000$ \\
+herbivore & 24 & \textbf{0.615} & 0.588 & $+0.027$ & 0.400 & \textbf{0.414} & $-0.014$ \\
+mammal & 34 & \textbf{0.903} & 0.885 & $+0.018$ & 0.567 & 0.567 & $+0.000$ \\
+bird & 6 & \textbf{0.923} & 0.909 & $+0.014$ & \textbf{0.857} & 0.462 & $+0.396$ \\
+vertebrate & 48 & 0.889 & 0.889 & $+0.000$ & 0.800 & 0.800 & $+0.000$ \\
+aquatic & 17 & 0.903 & \textbf{0.909} & $-0.006$ & 0.283 & \textbf{0.293} & $-0.010$ \\
+wild & 51 & 0.919 & \textbf{0.936} & $-0.017$ & 0.850 & \textbf{0.879} & $-0.029$ \\
+farm & 8 & 0.522 & \textbf{0.545} & $-0.024$ & \textbf{0.229} & 0.138 & $+0.091$ \\
+flying & 10 & 0.588 & \textbf{0.800} & $-0.212$ & 0.167 & \textbf{0.667} & $-0.500$ \\
+\midrule
+\textit{Mean} & & \textbf{0.736} & 0.699 & $+0.037$ & \textbf{0.485} & 0.448 & $+0.037$ \\
+\bottomrule
+\end{tabular}
+\end{table}

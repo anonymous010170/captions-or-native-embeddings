@@ -1,0 +1,2 @@
+dataset_name,dense_emb_model,mean_similarity,n_documents
+coco,ViT-L-14/laion2b_s32b_b82k,0.23583879020711682,3001400

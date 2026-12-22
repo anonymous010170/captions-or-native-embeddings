@@ -1,0 +1,16 @@
+retriever:
+  batch_size: 1 # size of the batch ingested at once into qdrant
+
+embedder:
+  backend: jinav5
+  dense: jinaai/jina-embeddings-v5-omni-small
+  sparse: "naver/splade-cocondenser-selfdistil"
+  dense_vector_size: 1024
+  batch_size: 1
+
+corpus_media_type : text
+queries_media_type : text
+
+reranker:
+  model_name : null
+  pre_rerank_top_k : null
