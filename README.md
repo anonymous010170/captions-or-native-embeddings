@@ -3,7 +3,7 @@
 The repository has two parts:
 
 1. **Retrieval benchmark**: dense, sparse and hybrid retrieval over text, images and spoken queries, including text-only retrieval of images through VLM-generated captions.
-2. **Human alignment**: how closely embedding models agree with human similarity judgements and human caption rankings.
+2. **Human alignment**: how closely embedding models agree with the public human similarity ratings of Jiang et al. (2022). We collected no new human judgements.
 
 ## Repository layout
 
@@ -17,7 +17,7 @@ The repository has two parts:
 | `outputs/runs/hits/` | Retrieved documents, for a subset of the runs |
 | `notebooks/` | Retrieval tables and figures |
 | `human_data_analysis/` | Human alignment analysis |
-| `human_data_analysis/data/` | Anonymized annotations and precomputed distance matrices |
+| `human_data_analysis/data/` | VLM captions of the stimuli, precomputed distance matrices and alignment scores |
 
 ## Installation
 
@@ -71,7 +71,7 @@ uv run python -c "from beir import util; util.download_and_unzip('https://public
 
 **MS-COCO 2017 validation**: images in `datasets/coco_val_images/val2017/`. `notebooks/download_coco.ipynb` downloads them into its own folder, so move the result. Captions are fetched automatically from the Hugging Face dataset `phiyodr/coco2017`.
 
-**Image similarity ratings** (Jiang et al.): the OSF archive, extracted to `datasets/osfstorage-archive/`. Needed by the notebooks marked "OSF" below.
+**Image similarity ratings** (Jiang et al., 2022): download all files from [osf.io/smk25](https://osf.io/smk25) into `datasets/osfstorage-archive/`, then extract `Stimuli.zip` into its `Stimuli/` subfolder. The images must end up in `datasets/osfstorage-archive/Stimuli/Stimuli/<category>/`. Needed for the human alignment analysis.
 
 ## Running the benchmark
 
@@ -127,9 +127,45 @@ uv run python src/audio_retrieval/queries_to_audio.py --dataset scifact
 uv run retrieval-benchmark --index --search dense --dataset scifact --config configs/gemini2_bm25_audio.yaml
 ```
 
+## Human alignment with VLM captions
+
+Text embedding models are compared with human similarity ratings by embedding a caption of each image. The captions come from Gemini 4 Argon, with the same prompt and settings used for COCO.
+
+The 240 captions, the distance matrices of the seven text models and the resulting scores are included in `human_data_analysis/data/`, so no API key is needed to reuse them:
+
+| File | Content |
+|---|---|
+| `stimuli_captions_gemini-4-argon.json` | One caption per image, by category and image index |
+| `<model>_caption_gemini-4-argon_cos_dist_<category>.npy` | Cosine distances between caption embeddings |
+| `perf_vs_align/jaccard_align_captions.parquet` | Mean Jaccard overlap with human neighbourhoods, for k = 1 to 20 |
+
+### Generating the captions
+
+Requires the OSF archive and `GEMINI_API_KEY`:
+
+```bash
+cd human_data_analysis
+uv run python generate_stimuli_captions.py
+```
+
+The script skips images that already have a caption, so an interrupted run can be restarted. To caption everything again, first delete `data/stimuli_captions_gemini-4-argon.json` and the `data/*_caption_gemini-4-argon_*.npy` files computed from it.
+
+### Computing the alignment
+
+`StimuliDataset` selects the text given to the text models:
+
+```python
+StimuliDataset("Animate", "Object", text_source="caption")  # VLM captions
+StimuliDataset("Animate", "Object")                         # image names (default)
+```
+
+Missing distance matrices are computed on first use, which requires `OPENAI_API_KEY` and `GOOGLE_API_KEY` for the hosted models. The two text sources are cached in separate files.
+
+To recompute the scores, edit `LocalAlignmentJiang.ipynb`: add `text_source="caption"` to both `StimuliDataset(...)` calls in the first cell, and change the output file to `jaccard_align_captions.parquet`. `Perf_vs_Alignment.ipynb` then plots alignment against retrieval performance.
+
 ## License
 Code: Apache License 2.0 (see LICENSE).
-Our annotations, metrics and figures: CC BY 4.0 (see LICENSE-DATA).
+Our metrics and figures: CC BY 4.0 (see LICENSE-DATA).
 Third-party material is not covered by these licenses and remains subject
 to its original terms, including the Jiang et al. (2022) images and ratings,
 MS-COCO, BEIR, and text produced by or retrieved from these sources and

@@ -9,12 +9,27 @@ import json
 from collections import defaultdict
 
 class StimuliDataset:
-    def __init__(self,subset1='Animate', subset2='Object'):
+    def __init__(self, subset1='Animate', subset2='Object',
+                 text_source='name', caption_model='gemini-4-argon'):
         self.main_dir= DATASETS / "osfstorage-archive"
         self.naming_data_dir = self.main_dir / "Name-Index"
         self.subset1 = subset1
         self.subset2 = subset2
         self.names = pd.read_excel(self.naming_data_dir/f"{subset1}.xlsx",header=None).to_dict()[1]
+
+        # Text given to the text embedders: the image name or a VLM caption
+        if text_source == 'name':
+            self.texts = self.names
+            self.text_tag = 'text'
+        elif text_source == 'caption':
+            with open(f"data/stimuli_captions_{caption_model}.json", encoding="utf-8") as f:
+                self.texts = {int(k): v for k, v in json.load(f)[subset1].items()}
+            if set(self.texts) != set(self.names) or not all(self.texts.values()):
+                raise ValueError(f"Missing or empty captions for {subset1}")
+            self.text_tag = f'caption_{caption_model}'
+        else:
+            raise ValueError("text_source must be 'name' or 'caption'")
+
         self.images_paths = {i:self.main_dir/f"Stimuli/Stimuli/{subset1} {subset2}/{subset1}{i}.jpg" for i in self.names.keys()}
         self.no_bg_images_paths =  {i:self.main_dir/f"Stimuli/Stimuli/Animate_Transparent/{subset1}{i}.png" for i in self.names.keys()}
         
@@ -108,7 +123,7 @@ class StimuliDataset:
         return D
         
     def text_cosine_distances_jina(self,force_reembed : bool = False):
-        path_str = f"data/jina_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/jina_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -126,7 +141,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -183,7 +198,7 @@ class StimuliDataset:
         return D
         
     def text_cosine_distances_minilm(self,force_reembed : bool = False):
-        path_str = f"data/minilm_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/minilm_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -201,7 +216,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -219,7 +234,7 @@ class StimuliDataset:
         
         return D
     def text_cosine_distances_te3l(self,force_reembed : bool = False):
-        path_str = f"data/te3l_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/te3l_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -237,7 +252,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -256,7 +271,7 @@ class StimuliDataset:
         return D
 
     def text_cosine_distances_te3s(self,force_reembed : bool = False):
-        path_str = f"data/te3s_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/te3s_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -274,7 +289,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -292,7 +307,7 @@ class StimuliDataset:
         
         return D
     def text_cosine_distances_openclip(self,force_reembed : bool = False):
-        path_str = f"data/openclip_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/openclip_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -310,7 +325,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -329,7 +344,7 @@ class StimuliDataset:
         return D
 
     def text_cosine_distances_gemini(self,force_reembed : bool = False):
-        path_str = f"data/gemini_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/gemini_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -347,7 +362,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
@@ -453,7 +468,7 @@ class StimuliDataset:
         return D
         
     def text_cosine_distances(self,force_reembed : bool = False):
-        path_str = f"data/bge_text_cos_dist_{self.subset1}_{self.subset2}.npy" 
+        path_str = f"data/bge_{self.text_tag}_cos_dist_{self.subset1}_{self.subset2}.npy" 
         cache_file = Path(path_str)
         if cache_file.exists() and not force_reembed:
             return np.load(cache_file)
@@ -471,7 +486,7 @@ class StimuliDataset:
                 vector_size=cfg['embedder']['dense_vector_size'],
                 sparse_name=cfg['embedder']['sparse']
             )
-            for idx,image_path in self.names.items():
+            for idx,image_path in self.texts.items():
                 img_input_to_emb = DenseEmbeddingInput(str(image_path),MediaType.TEXT,prompt_type=PromptType.PASSAGE)
                 img_embedding = embedder.embed_batch([img_input_to_emb])[0]['dense']
                 img_embeddings[idx] = img_embedding
